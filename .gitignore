@@ -1,11 +1,7 @@
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# Maven build output
+target/
 
-# AWS credentials
-.aws/
-
-# Private keys
-*.pem
-*.key
+# IDE files
+.idea/
+.vscode/
+*.iml
