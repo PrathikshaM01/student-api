@@ -69,3 +69,13 @@ jobs:
 
           docker push $ECR_URI:${{ github.sha }}
           docker push $ECR_URI:latest
+      - name: Check GitHub OIDC identity
+        uses: actions/github-script@v7
+        with:
+            script: |
+              const token = await core.getIDToken('sts.amazonaws.com');
+              const payload = JSON.parse(
+                Buffer.from(token.split('.')[1], 'base64url').toString()
+              );
+              console.log('OIDC subject:', payload.sub);
+              console.log('OIDC audience:', payload.aud);
